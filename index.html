@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TastyBite Online Bakery</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #e8f7f3;
+}
+
+/* Header */
+header {
+    background-color: #2fb9a4;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.search-box {
+    margin-top: 10px;
+    padding: 10px;
+    width: 60%;
+    border-radius: 5px;
+    border: none;
+}
+
+/* Login Button */
+.login-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: white;
+    color: #2fb9a4;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: #e8f7f3;
+}
+
+/* Navigation */
+nav {
+    background-color: #1fa08a;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Sections */
+section {
+    padding: 30px;
+    text-align: center;
+}
+
+h2 {
+    color: #1fa08a;
+}
+
+/* Menu */
+.menu-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.item {
+    background: white;
+    width: 230px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.btn {
+    background-color: #2fb9a4;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn:hover {
+    background-color: #1fa08a;
+}
+
+/* Toggle sections */
+.toggle-section {
+    display: none;
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 420px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.toggle-section input,
+.toggle-section textarea,
+.toggle-section select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#successMsg {
+    display: none;
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Footer */
+footer {
+    background-color: #2fb9a4;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TastyBite 🍩</h1>
+    <input type="text" class="search-box" placeholder="Search ...">
+</header>
+
+<nav>
+    <a href="#menu">Menu</a>
+    <a href="#home">Home</a>
+    <a href="#order">Order</a>
+    <a href="login.html">Login</a>
+</nav>
+
+<!-- MENU -->
+<section id="menu">
+<h2>Our Menu</h2>
+
+<div class="menu-container">
+
+<div class="item">
+<img src="https://bluebowlrecipes.com/wp-content/uploads/2023/08/chocolate-truffle-cake-8844.jpg">
+<h3>Chocolate Cake</h3>
+<p>Rich chocolate layered cake</p>
+<p>₹450</p>
+<button class="btn" onclick="goToOrder()">Order</button>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff">
+<h3>Fresh Bread</h3>
+<p>Soft and freshly baked bread</p>
+<p>₹60</p>
+<button class="btn" onclick="goToOrder()">Order</button>
+</div>
+
+<div class="item">
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+<h3>Donut</h3>
+<p>Sweet glazed donut</p>
+<p>₹90</p>
+<button class="btn" onclick="goToOrder()">Order</button>
+</div>
+
+<div class="item">
+<img src="https://tse1.mm.bing.net/th/id/OIP.qdqyUd6yN0Jpz1_QmTqhPgHaEK">
+<h3>Pastry</h3>
+<p>Creamy layered pastry</p>
+<p>₹120</p>
+<button class="btn" onclick="goToOrder()">Order</button>
+</div>
+
+<div class="item">
+<img src="https://atsloanestable.com/wp-content/uploads/2022/01/small-vanilla-cake3.jpg">
+<h3>Vanilla Cake</h3>
+<p>Soft vanilla sponge cake</p>
+<p>₹400</p>
+<button class="btn" onclick="goToOrder()">Order</button>
+</div>
+
+<div class="item">
+<img src="https://www.tastesoflizzyt.com/wp-content/uploads/2015/08/bakery-style-chocolate-chip-cookies-12000-1.jpg">
+<h3>Cookies</h3>
+<p>Crunchy chocolate cookies</p>
+<p>₹150</p>
+<button class="btn" onclick="goToOrder()">Order</button>
+</div>
+<div class="item">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.s7eWqoInoBSRYl40SdejLgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+    <h3>Choco cream</h3>
+    <p>Peak Slim Dark Choco Cream</p>
+    <p>₹350</p>
+    <button class="btn" onclick="goToOrder()">Order</button>
+    </div>
+    <div class="item">
+        <img src="https://lifemadesimplebakes.com/wp-content/uploads/2014/06/brownies-resize-7.jpg">
+        <h3>Brownies</h3>
+        <p>Brownies-rezepte suchen</p>
+        <p>₹250</p>
+        <button class="btn" onclick="goToOrder()">Order</button>
+        </div>
+        <div class="item">
+            <img src="https://bakeorbreak.com/wp-content/uploads/2020/05/almond_cookies01151k.jpg">
+            <h3>Alomand Cookies</h3>
+            <p>Delicious Alomand Cookies</p>
+            <p>₹450</p>
+            <button class="btn" onclick="goToOrder()">Order</button>
+            </div>
+            <div class="item">
+                <img src="https://insanelygoodrecipes.com/wp-content/uploads/2021/09/Puff-Pastry-Stuffed-Spinach-with-Gorgonzola-Cheese-750x1125.jpg">
+                <h3>Sovery Puffs</h3>
+                <p>Tasty & Softy Puffs</p>
+                <p>₹150</p>
+                <button class="btn" onclick="goToOrder()">Order</button>
+                </div>
+                <div class="item">
+                    <img src="https://www.ambitiouskitchen.com/wp-content/uploads/2023/02/Garlic-Bread-4.jpg">
+                    <h3>Garlic-Bread</h3>
+                    <p>Tasty & Softy Puffs</p>
+                    <p>₹160</p>
+                    <button class="btn" onclick="goToOrder()">Order</button>
+                    </div>
+                    <div class="item">
+                        <img src="https://i0.wp.com/theeuropeandish.com/wp-content/uploads/2020/05/DSC01774.jpg?w=667&ssl=1">
+                        <h3>Savory Crackers</h3>
+                        <p>Homemade Savory Crackers</p>
+                        <p>₹180</p>
+                        <button class="btn" onclick="goToOrder()">Order</button>
+                        </div>
+                        <div class="item">
+                            <img src="https://th.bing.com/th/id/R.86685c1798f4ea8efd857d0a2caef909?rik=NUNKWHuGWLUN3A&riu=http%3a%2f%2fwww.thinkfruitful.com%2fwp-content%2fuploads%2f2016%2f01%2fIMG_6453-820x1024.jpg&ehk=g%2fTERkqbm9iKDREvGpqqZ9mn3Ozrh%2bOwHC9PXmEzlYE%3d&risl=&pid=ImgRaw&r=0">
+                            <h3>Broccoli Rolls</h3>
+                            <p>Freshy & Softy Rolls</p>
+                            <p>₹190</p>
+                            <button class="btn" onclick="goToOrder()">Order</button>
+                            </div>
+                            <div class="item">
+                                <img src="https://th.bing.com/th/id/OIP.S9euiRI4zYrsV-V9iKmvaAHaIG?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+                                <h3>Onion Cheese Bread</h3>
+                                <p>Freshy & Softy Onion Breads</p>
+                                <p>₹170</p>
+                                <button class="btn" onclick="goToOrder()">Order</button>
+                                </div>
+    
+
+</div>
+</section>
+
+<!-- HOME -->
+<section id="home">
+<h2>Welcome to TastyBite</h2>
+<p>Fresh bakery items baked daily with love ❤️</p>
+
+<button class="btn" onclick="toggleSection('about')">About Us</button>
+<button class="btn" onclick="toggleSection('contact')">Contact Us</button>
+
+<div id="about" class="toggle-section">
+<h2>About Us</h2>
+<p>
+TastyBite is an online bakery delivering cakes, pastries,
+cookies, and breads made with premium ingredients.
+</p>
+</div>
+
+<div id="contact" class="toggle-section">
+<h2>Contact Us</h2>
+<p>
+📍 City Center, India<br>
+📞 +91 9876543210<br>
+📧 tastybite@gmail.com
+</p>
+</div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+<h2>Order Now</h2>
+
+<div class="toggle-section" style="display:block">
+<input type="text" id="name" placeholder="Customer Name">
+<input type="tel" id="phone" placeholder="Phone Number">
+<input type="email" id="email" placeholder="Email ID">
+<textarea id="address" placeholder="Delivery Address"></textarea>
+
+<select id="payment">
+<option value="">Select Payment Method</option>
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Credit / Debit Card</option>
+</select>
+
+<button class="btn" onclick="placeOrder()">Place Order</button>
+<div id="successMsg">✅ Order Successfully!</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 TastyBite Online Bakery</p>
+</footer>
+
+<script>
+function toggleSection(id) {
+    const sec = document.getElementById(id);
+    sec.style.display = sec.style.display === "block" ? "none" : "block";
+}
+
+function goToOrder() {
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+}
+
+function placeOrder() {
+    if (
+        name.value &&
+        phone.value &&
+        email.value &&
+        address.value &&
+        payment.value
+    ) {
+        successMsg.style.display = "block";
+    } else {
+        alert("Please fill all details");
+    }
+}
+
+function login() {
+    alert("Login page coming soon!");
+}
+</script>
+
+</body>
+</html>
